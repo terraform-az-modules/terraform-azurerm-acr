@@ -170,6 +170,11 @@ variable "encryption" {
   type        = bool
   default     = true
   description = "Enable or disable encryption for ACR."
+
+  validation {
+    condition     = !var.enabled || !var.encryption || var.key_vault_id != null
+    error_message = "key_vault_id is required when encryption is true."
+  }
 }
 
 variable "identity_ids" {
@@ -244,6 +249,11 @@ variable "enable_diagnostic" {
   type        = bool
   default     = true
   description = "Enable diagnostic settings for ACR."
+
+  validation {
+    condition     = !var.enabled || !var.enable_diagnostic || var.log_analytics_workspace_id != null || var.storage_account_id != null
+    error_message = "log_analytics_workspace_id or storage_account_id is required when enable_diagnostic is true."
+  }
 }
 
 variable "log_analytics_workspace_id" {
