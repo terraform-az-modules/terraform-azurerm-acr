@@ -13,6 +13,7 @@ jobs:
       id-token: write
       contents: read
       pull-requests: write
+      issues: write
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
       provider: 'azurerm'
@@ -28,6 +29,7 @@ jobs:
       id-token: write
       contents: read
       pull-requests: write
+      issues: write
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
       provider: 'azurerm'
