@@ -12,9 +12,9 @@ Please provide a brief summary of the changes in this pull request, including:
 - Screenshots or logs, if applicable (e.g., UI changes or test outputs)
 -->
 
-Fixes # 
+Fixes #
 
-Closes # 
+Closes #
 
 ---
 

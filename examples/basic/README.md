@@ -1,54 +1,32 @@
 <!-- BEGIN_TF_DOCS -->
+## Requirements
 
-# Azure Container Registry Module
+| Name | Version |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.10.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 5.0.0 |
 
-This example demonstrates how to use the `terraform-azure-acr` module to deploy an Azure Container Registry.
+## Providers
 
----
+No providers.
 
-## ✅ Requirements
+## Modules
 
-| Name      | Version   |
-|-----------|-----------|
-| Terraform | >= 1.6.6  |
-| Azurerm   | >= 3.90.0 |
+| Name | Source | Version |
+|------|--------|---------|
+| <a name="module_container-registry"></a> [container-registry](#module\_container-registry) | ../../ | n/a |
 
----
+## Resources
 
-## 🔌 Providers
+No resources.
 
-No providers are explicitly defined in this example.
+## Inputs
 
----
+No inputs.
 
-## 📦 Modules
+## Outputs
 
-| Name            | Source                              | Version |
-|-----------------|-------------------------------------|---------|
-| container_regsitry | ../../                       | n/a|
-
-
-
-
-
----
-
-## 🏗️ Resources
-
-No additional resources are directly created in this example.
-
----
-
-## 🔧 Inputs
-
-_No input variables are defined in this example._
-
----
-
-## 📤 Outputs
-
-| Name                        | Description                                                   |
-|-----------------------------|---------------------------------------------------------------|
-| `container_registry_id`     | The ID of the Container Registry                              |
-
+| Name | Description |
+|------|-------------|
+| <a name="output_container_registry_id"></a> [container\_registry\_id](#output\_container\_registry\_id) | The ID of the Container Registry |
 <!-- END_TF_DOCS -->

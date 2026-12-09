@@ -62,4 +62,3 @@
 | tags | A mapping of tags which should be assigned to the Container Registry. |
 | user\_assigned\_identity\_id | The ID of the newly created User Assigned Identity for ACR encryption. |
 | user\_assigned\_identity\_principal\_id | The Principal ID of the newly created User Assigned Identity for ACR encryption. |
-
