@@ -169,7 +169,7 @@ variable "georeplications" {
 variable "encryption" {
   type        = bool
   default     = true
-  description = "Enable or disable encryption for ACR."
+  description = "Encrypt the registry with a customer managed key the module creates in key_vault_id. Only Premium registries take a customer managed key; on Basic or Standard no key is created."
 
   validation {
     condition     = !var.enabled || !var.encryption || var.key_vault_id != null

@@ -12,7 +12,7 @@
 | enable\_diagnostic | Enable diagnostic settings for ACR. | `bool` | `true` | no |
 | enable\_private\_endpoint | Enable private endpoint for ACR. | `bool` | `false` | no |
 | enabled | Set to false to prevent the module from creating any resources. | `bool` | `true` | no |
-| encryption | Enable or disable encryption for ACR. | `bool` | `true` | no |
+| encryption | Encrypt the registry with a customer managed key the module creates in key\_vault\_id. Only Premium registries take a customer managed key; on Basic or Standard no key is created. | `bool` | `true` | no |
 | environment | Environment (e.g. `prod`, `dev`, `staging`). | `string` | n/a | yes |
 | extra\_tags | Variable to pass extra tags. | `map(string)` | `null` | no |
 | georeplications | List of Azure regions for ACR geo-replication. | <pre>list(object({<br>    location                        = string<br>    zone_redundancy_enabled         = optional(bool)<br>    global_endpoint_routing_enabled = optional(bool)<br>  }))</pre> | `[]` | no |

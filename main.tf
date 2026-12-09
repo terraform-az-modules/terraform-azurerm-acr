@@ -18,6 +18,9 @@ module "labels" {
 ## Azure Container Registry - Deploy secure container image registry service
 ##-----------------------------------------------------------------------------
 resource "azurerm_container_registry" "main" {
+  #checkov:skip=CKV_AZURE_233: zone_redundancy_enabled defaults to true; checkov cannot read the attribute through var.container_registry_config in a module call
+  #checkov:skip=CKV_AZURE_164: the module sets no trust policy; Azure is retiring Docker Content Trust for ACR, image signing moves to Notary Project outside this module
+  #checkov:skip=CKV_AZURE_166: quarantine_policy_enabled defaults to false for compatibility; turning it on by default is a breaking change for a major release
   count                         = var.enabled ? 1 : 0
   name                          = replace(var.resource_position_prefix ? format("acr-%s", local.name) : format("%s-acr", local.name), "-", "")
   resource_group_name           = var.resource_group_name
@@ -98,6 +101,7 @@ resource "azurerm_container_registry_token" "main" {
 ## Registry Webhook - Deploy webhooks for container events
 ##-----------------------------------------------------------------------------
 resource "azurerm_container_registry_webhook" "main" {
+  #checkov:skip=CKV2_AZURE_30: service_uri comes from var.container_registry_webhooks (default https://); checkov cannot read it through each.value
   for_each            = var.enabled && var.container_registry_webhooks != null ? { for k, v in var.container_registry_webhooks : k => v if v != null } : {}
   name                = format("%s", each.key)
   resource_group_name = var.resource_group_name
@@ -119,8 +123,10 @@ resource "azurerm_container_registry_webhook" "main" {
 ## Key Vault Key - Deploy encryption key for ACR content
 ##-----------------------------------------------------------------------------
 resource "azurerm_key_vault_key" "main" {
-  depends_on      = [azurerm_role_assignment.identity_assigned]
-  count           = var.enabled && var.encryption ? 1 : 0
+  depends_on = [azurerm_role_assignment.identity_assigned]
+  # Same condition as the registry's encryption block: only Premium
+  # registries use a customer managed key.
+  count           = var.enabled && var.encryption && var.container_registry_config.sku == "Premium" ? 1 : 0
   name            = var.resource_position_prefix ? format("cmk-key-acr-%s", local.name) : format("%s-cmk-key-acr", local.name)
   key_vault_id    = var.key_vault_id
   key_type        = var.key_type
@@ -143,7 +149,7 @@ resource "azurerm_key_vault_key" "main" {
 ## Managed Identity - Deploy user-assigned identity for ACR encryption
 ##-----------------------------------------------------------------------------
 resource "azurerm_user_assigned_identity" "identity" {
-  count               = var.enabled && var.encryption != null ? 1 : 0
+  count               = var.enabled && var.encryption ? 1 : 0
   location            = var.location
   name                = var.resource_position_prefix ? format("mid-acr-%s", local.name) : format("%s-mid-acr", local.name)
   resource_group_name = var.resource_group_name

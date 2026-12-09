@@ -7,12 +7,16 @@ on:
 jobs:
 # Update 'Job name' and 'working_directory' as needed based on the module structure.
   complete-example:
+    permissions:
+      contents: read
     uses: clouddrove/github-shared-workflows/.github/workflows/smurf-tf-checks.yml@v2
     with:
       working_directory: './examples/complete/'
       provider: none
 
   basic-example:
+    permissions:
+      contents: read
     uses: clouddrove/github-shared-workflows/.github/workflows/smurf-tf-checks.yml@v2
     with:
       working_directory: './examples/basic/'
@@ -20,6 +24,8 @@ jobs:
 
 # Seperate Job for TFlint workflow call
   tf-lint:
+    permissions:
+      contents: read
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-lint.yml@v2
     secrets:
       GITHUB: ${{ secrets.GITHUB }}

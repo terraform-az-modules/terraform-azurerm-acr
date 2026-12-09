@@ -11,4 +11,8 @@ on:
 jobs:
   pr-validation:
     if: github.actor != 'dependabot[bot]'
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
     uses: clouddrove/github-shared-workflows/.github/workflows/pr-checks.yml@v2
